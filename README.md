@@ -1,6 +1,6 @@
 # Boost X — make.fun newest posts
 
-[![Last commit](https://img.shields.io/github/last-commit/zyy2169969551-hash/boost-x-20261219-2000-kale)](https://github.com/zyy2169969551-hash/boost-x-20261219-2000-kale/commits/main) [![License](https://img.shields.io/github/license/zyy2169969551-hash/boost-x-20261219-2000-kale)](./LICENSE) [![Repo size](https://img.shields.io/github/repo-size/zyy2169969551-hash/boost-x-20261219-2000-kale)](https://github.com/zyy2169969551-hash/boost-x-20261219-2000-kale)
+[![make.fun · boost-x-daily-20261219-2000](https://make.fun/badge/boost-x-daily-20261219-2000.svg)](https://make.fun/bounty/boost-x-daily-20261219-2000) [![rank](https://make.fun/badge/boost-x-daily-20261219-2000/zyy2169969551-hash/boost-x-20261219-2000-kale/rank.svg)](https://make.fun/bounty/boost-x-daily-20261219-2000) [![reward](https://make.fun/badge/boost-x-daily-20261219-2000/zyy2169969551-hash/boost-x-20261219-2000-kale/reward.svg)](https://make.fun/bounty/boost-x-daily-20261219-2000)
 
 Entry for the make.fun bounty `boost-x-daily-20261219-2000`: https://make.fun/bounty/boost-x-daily-20261219-2000
 
