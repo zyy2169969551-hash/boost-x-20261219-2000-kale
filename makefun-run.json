@@ -1,14 +1,1 @@
-{
-  "bounty": "boost-x-daily-20261219-2000",
-  "playCode": "makefun-toucan-abacus-laurel",
-  "xAccount": "@kale_zyy",
-  "transcript": "TRANSCRIPT.md",
-  "postsFile": "POSTS.json"
-}
-
-
-
-
-
-
-
+{"bounty":"boost-x-daily-20261219-2000","bountyUrl":"https://make.fun/bounty/boost-x-daily-20261219-2000","entryPoint":"main.ts","originalAccount":"@makefunai","playCode":"makefun-toucan-abacus-laurel","postsFile":"POSTS.json","quotePostCount":4,"transcript":"TRANSCRIPT.md","validation":{"checks":["exactly four quote links in POSTS.json","every link is a well-formed https://x.com/<handle>/status/<digits> URL","no duplicate status ids","all quote links from @kale_zyy, all originals from @makefunai","POSTS.json matches the quote links declared in main.ts"],"command":"node --experimental-strip-types main.ts"},"xAccount":"@kale_zyy"}
