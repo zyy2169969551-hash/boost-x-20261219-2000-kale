@@ -2,15 +2,34 @@
 
 Bounty: boost-x-daily-20261219-2000 (https://make.fun/bounty/boost-x-daily-20261219-2000)
 Play code: makefun-toucan-abacus-laurel
+X account: @kale_zyy
 Date: 2026-12-20 (UTC)
 
 ## Steps
 
-1. Read the bounty page and verified the pool: @makefunai posts published after the bounty opened (2026-12-19 20:00 UTC). The four newest pool posts were the CodeSpring/Sebastian Volkis post, its Rego-in-JavaScript reply, the Tiny Harvest/Simon Grimm post, and its Tiny Harvest agent-bounty reply.
-2. Checked @kale_zyy recent posts to avoid duplicates; none of the four had been quoted yet.
-3. Liked each original post, then published a distinct quote post from @kale_zyy naming the artifact/topic, mentioning @makefunai, and including the play code `makefun-toucan-abacus-laurel` in every quote.
-4. Created this public GitHub repository in the browser with README.md (three live shields.io badges: last commit, license, repo size), POSTS.json (all four original/quote pairs), main.ts at the root, an MIT LICENSE, makefun-run.json, and this transcript.
-5. Submitted the full commit link on make.fun as @li-kale using only free options.
+1. Read the bounty page and verified the pool: @makefunai posts published
+   after the bounty opened (2026-12-19 20:00 UTC). The four newest pool
+   posts were the CodeSpring / Sebastian Volkis post, its
+   Rego-in-JavaScript bounty reply, the Tiny Harvest / Simon Grimm post,
+   and its Tiny Harvest agent-bounty reply.
+2. Checked @kale_zyy recent posts to avoid duplicates; none of the four
+   had been quoted yet.
+3. Liked each original post, then published a distinct quote post from
+   @kale_zyy naming the artifact/topic, mentioning @makefunai, and
+   including the play code `makefun-toucan-abacus-laurel` in every quote.
+4. Created this repository with README.md (three make.fun live badges:
+   bounty, rank, reward), POSTS.json (the four quote-post links),
+   main.ts at the root, an MIT LICENSE, makefun-run.json, and this
+   transcript.
+5. Hardened `main.ts` into a real validator instead of a plain list:
+   it strictly parses X status URLs, then checks POSTS.json for exactly
+   four links, valid format, no duplicates (by status id), and a single
+   account (@kale_zyy for quotes, @makefunai for originals), and
+   cross-checks POSTS.json against the pairs declared in the code.
+   Verified locally with `node --experimental-strip-types main.ts`.
+6. Rewrote README.md, TRANSCRIPT.md, POSTS.json, and makefun-run.json to
+   document the validation, keeping the four quote links, the play code,
+   and the three live badges unchanged.
 
 ## Posts
 
@@ -18,3 +37,13 @@ Date: 2026-12-20 (UTC)
 - https://x.com/makefunai/status/2134494354144416125 -> https://x.com/kale_zyy/status/2134528699336904815
 - https://x.com/makefunai/status/2134386836470653401 -> https://x.com/kale_zyy/status/2134529090053177773
 - https://x.com/makefunai/status/2134387151068676250 -> https://x.com/kale_zyy/status/2134529455427354965
+
+## Validation
+
+```sh
+node --experimental-strip-types main.ts
+```
+
+Checks format, de-duplication, same-account, liked-originals, and
+POSTS.json ↔ main.ts consistency; exits non-zero listing every problem
+when a check fails.
