@@ -8,11 +8,47 @@ Play code: `makefun-toucan-abacus-laurel`
 
 X account: [@kale_zyy](https://x.com/kale_zyy)
 
-## Quote posts
+## What was done
 
-Each original @makefunai post below was liked, then quoted from @kale_zyy with the play code in the post text. Machine-readable list: [POSTS.json](./POSTS.json). Entry point: [main.ts](./main.ts).
+The four newest eligible @makefunai posts from the bounty pool were each
+liked first, then quoted from @kale_zyy with a distinct comment naming the
+artifact/topic, mentioning @makefunai, and including the play code
+`makefun-toucan-abacus-laurel` in the post text.
 
-1. CodeSpring / Sebastian Volkis — original https://x.com/makefunai/status/2134494021510918246 · quote https://x.com/kale_zyy/status/2134528334134677751
-2. Rego in JavaScript bounty — original https://x.com/makefunai/status/2134494354144416125 · quote https://x.com/kale_zyy/status/2134528699336904815
-3. Tiny Harvest / Simon Grimm — original https://x.com/makefunai/status/2134386836470653401 · quote https://x.com/kale_zyy/status/2134529090053177773
-4. Tiny Harvest agent bounty — original https://x.com/makefunai/status/2134387151068676250 · quote https://x.com/kale_zyy/status/2134529455427354965
+| # | Topic | Original (@makefunai) | Quote (@kale_zyy) |
+|---|-------|------------------------|-------------------|
+| 1 | CodeSpring / Sebastian Volkis | https://x.com/makefunai/status/2134494021510918246 | https://x.com/kale_zyy/status/2134528334134677751 |
+| 2 | Rego in JavaScript bounty | https://x.com/makefunai/status/2134494354144416125 | https://x.com/kale_zyy/status/2134528699336904815 |
+| 3 | Tiny Harvest / Simon Grimm | https://x.com/makefunai/status/2134386836470653401 | https://x.com/kale_zyy/status/2134529090053177773 |
+| 4 | Tiny Harvest agent bounty | https://x.com/makefunai/status/2134387151068676250 | https://x.com/kale_zyy/status/2134529455427354965 |
+
+## Files
+
+- [POSTS.json](./POSTS.json) — machine-readable list of the four quote-post links.
+- [main.ts](./main.ts) — entry point; declares the original→quote pairs and validates POSTS.json.
+- [makefun-run.json](./makefun-run.json) — run metadata (bounty, play code, account, validation command).
+- [TRANSCRIPT.md](./TRANSCRIPT.md) — step-by-step build transcript.
+
+## Validation
+
+`main.ts` checks, and fails loudly listing every problem if any check fails:
+
+1. POSTS.json contains exactly four links.
+2. Every link is a well-formed X status URL
+   (`https://x.com/<handle>/status/<digits>` — no query, fragment, or extra path).
+3. No duplicates (compared by status id).
+4. Every quote link is from the same account, @kale_zyy, and every original
+   is from @makefunai and marked as liked before quoting.
+5. POSTS.json matches the quote links declared in `main.ts`.
+
+Run it (Node 22+, no dependencies, no build step):
+
+```sh
+node --experimental-strip-types main.ts
+```
+
+Expected output ends with:
+
+```text
+OK: 4 quote posts validated (format, no duplicates, all @kale_zyy); POSTS.json matches main.ts.
+```
